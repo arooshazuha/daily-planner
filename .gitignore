@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Environment files (NEVER commit real secrets)
+.env
+.env.local
+.env.production
+
+# Database files (SQLite dev database - not committed)
+*.db
+*.db-journal
+*.sqlite
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/settings.json
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
+
+# NOTE: prisma/migrations/ IS intentionally committed
+# (migrations are required for deployment and reproducibility)

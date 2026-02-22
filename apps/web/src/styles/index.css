@@ -1,0 +1,116 @@
+/* Daily Planner — Global Styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Patrick Hand', cursive;
+    background-color: #fff8e6;
+    color: #6b3f2a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Focus rings throughout the app */
+  :focus-visible {
+    outline: 2px solid #ffb07a;
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #fff0e0;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #ffcba4;
+    border-radius: 10px;
+  }
+
+  textarea {
+    resize: none;
+  }
+}
+
+@layer components {
+  /* Peach card / panel style */
+  .peach-card {
+    @apply bg-peach-300 rounded-3xl shadow-card;
+  }
+
+  /* Task row input style */
+  .task-input {
+    @apply bg-peach-100 rounded-full px-4 py-2 text-brown w-full
+           border-none outline-none font-hand text-base
+           placeholder:text-brown/40 transition-all duration-200;
+  }
+
+  .task-input:focus {
+    @apply shadow-inner;
+  }
+
+  /* Cute button style */
+  .btn-peach {
+    @apply bg-peach-300 text-brown font-hand font-normal rounded-full
+           px-5 py-2 shadow-soft cursor-pointer border-none
+           transition-all duration-200 hover:bg-peach-400
+           hover:shadow-card active:scale-95;
+  }
+
+  /* Page background: mimics the warm cream-yellow of the design */
+  .page-bg {
+    @apply min-h-screen bg-cream-100;
+  }
+
+  /* Day button base */
+  .day-btn {
+    @apply w-9 h-9 rounded-full font-hand text-sm font-normal text-brown/70
+           cursor-pointer border-none transition-all duration-200
+           hover:bg-peach-300 hover:text-brown hover:shadow-soft;
+  }
+
+  .day-btn.active {
+    @apply bg-peach-400 text-white shadow-card;
+  }
+}
+
+/* Progress bar fill animation */
+@keyframes progress-fill {
+  from { width: 0%; }
+}
+
+.progress-fill {
+  animation: progress-fill 0.6s ease-out;
+}
+
+/* Confetti particle (bonus feature) */
+@keyframes confetti-fall {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+.confetti-particle {
+  position: fixed;
+  animation: confetti-fall 2s ease-in forwards;
+  pointer-events: none;
+  z-index: 9999;
+}

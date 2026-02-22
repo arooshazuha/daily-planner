@@ -1,0 +1,59 @@
+// This is your Prisma schema file.
+// Supports SQLite for local development; switch provider to "postgresql" for production.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// User: stores credentials. passwordHash is bcrypt hash.
+// ---------------------------------------------------------------------------
+model User {
+  id           String         @id @default(uuid())
+  email        String         @unique
+  passwordHash String
+  createdAt    DateTime       @default(now())
+  entries      PlannerEntry[]
+  tasks        Task[]
+}
+
+// ---------------------------------------------------------------------------
+// PlannerEntry: one record per (user, date). Stores text panels + links tasks.
+// ---------------------------------------------------------------------------
+model PlannerEntry {
+  id        String   @id @default(uuid())
+  userId    String
+  date      String   // stored as YYYY-MM-DD string for simplicity + SQLite compat
+  goal      String   @default("")
+  reminder  String   @default("")
+  note      String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tasks Task[]
+
+  @@unique([userId, date]) // each user has max one entry per day
+}
+
+// ---------------------------------------------------------------------------
+// Task: belongs to a PlannerEntry. orderIndex tracks visual sort order.
+// ---------------------------------------------------------------------------
+model Task {
+  id         String   @id @default(uuid())
+  entryId    String
+  userId     String
+  text       String
+  completed  Boolean  @default(false)
+  orderIndex Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  entry PlannerEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  user  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
